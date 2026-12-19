@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nagarik Setu — 10-Slide Project Presentation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #0f2942;
+      --navy-dark: #0a1d30;
+      --navy-mid: #1a3d5c;
+      --saffron: #e66a17;
+      --saffron-lt: #fff3ea;
+      --saffron-tx: #b44a07;
+      --emerald: #0c7a59;
+      --emerald-lt: #e8f6f1;
+      --red: #b91c1c;
+      --red-lt: #fee2e2;
+      --bg: #f7f9fc;
+      --border: #cbd5e1;
+      --text: #1e293b;
+      --muted: #475569;
+      --gold: #ffd1a6;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Plus Jakarta Sans", "Noto Sans Devanagari", system-ui, sans-serif;
+      background: #0b1623;
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Controls Bar */
+    .deck-toolbar {
+      background: #102438;
+      color: #e2e8f0;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      border-bottom: 2px solid var(--saffron);
+    }
+
+    .toolbar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .ctrl-btn {
+      background: rgba(255,255,255,0.12);
+      color: #ffffff;
+      border: 1px solid rgba(255,255,255,0.22);
+      padding: 7px 14px;
+      border-radius: 8px;
+      font: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .ctrl-btn:hover { background: var(--saffron); border-color: var(--saffron); }
+    .ctrl-btn.primary { background: var(--emerald); border-color: var(--emerald); }
+    .ctrl-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    /* Slide Stage */
+    .stage {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .slide {
+      display: none;
+      width: 100%;
+      max-width: 1120px;
+      aspect-ratio: 16 / 9;
+      background: var(--bg);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+      flex-direction: column;
+      position: relative;
+    }
+
+    .slide.active { display: flex; }
+
+    /* Slide 1 Dark Hero */
+    .slide-hero {
+      background: linear-gradient(135deg, var(--navy) 0%, #153655 100%);
+      color: #ffffff;
+      display: grid;
+      grid-template-columns: 1.5fr 0.95fr;
+    }
+
+    .hero-left {
+      padding: 44px 42px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .hero-pill {
+      display: inline-block;
+      align-self: flex-start;
+      background: var(--navy-mid);
+      border: 1px solid var(--saffron);
+      color: var(--gold);
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+      letter-spacing: 0.04em;
+    }
+
+    .hero-left h1 {
+      margin: 0 0 6px;
+      font-size: 3.1rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-devanagari {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+
+    .hero-sub {
+      font-size: 1.45rem;
+      font-style: italic;
+      color: #e2e8f0;
+      margin-bottom: 18px;
+    }
+
+    .hero-desc {
+      font-size: 0.96rem;
+      color: #cbd5e1;
+      line-height: 1.55;
+      margin-bottom: 24px;
+      max-width: 560px;
+    }
+
+    .hero-url {
+      display: inline-block;
+      align-self: flex-start;
+      background: var(--emerald);
+      color: #ffffff;
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    .hero-right {
+      background: var(--navy-dark);
+      border-left: 5px solid var(--saffron);
+      padding: 34px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 11px;
+    }
+
+    .hero-right-head {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--gold);
+      letter-spacing: 0.06em;
+      margin-bottom: 4px;
+    }
+
+    .pillar-row {
+      background: var(--navy-mid);
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .pillar-num {
+      padding: 4px 9px;
+      border-radius: 7px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #fff;
+      background: var(--saffron);
+    }
+    .pillar-num.em { background: var(--emerald); }
+
+    /* Standard Slide Header & Footer */
+    .slide-top-stripe { height: 7px; background: var(--saffron); flex-shrink: 0; }
+    .slide-header {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+      padding: 14px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+    .slide-eyebrow {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--saffron);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .slide-header h2 {
+      margin: 2px 0 0;
+      font-size: 1.48rem;
+      color: var(--navy);
+      font-weight: 800;
+    }
+    .slide-num-pill {
+      background: var(--navy);
+      color: #fff;
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-weight: 800;
+      font-size: 0.84rem;
+    }
+
+    .slide-body {
+      flex: 1;
+      padding: 20px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      overflow: hidden;
+    }
+
+    .slide-footer {
+      background: var(--navy);
+      color: #cbd5e1;
+      padding: 7px 32px;
+      font-size: 0.74rem;
+      display: flex;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+    .slide-footer strong { color: var(--gold); }
+
+    /* Grids & Cards */
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; flex: 1; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; flex: 1; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; flex: 1; }
+    .grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+    .grid-3x2 { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: 1fr 1fr; gap: 14px; flex: 1; }
+    .grid-2x2 { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 14px; flex: 1; }
+
+    .card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-top: 5px solid var(--navy);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .card.saffron { border-top-color: var(--saffron); }
+    .card.emerald { border-top-color: var(--emerald); }
+    .card.red { border-top-color: var(--red); }
+
+    .badge {
+      display: inline-block;
+      align-self: flex-start;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      background: #e2e8f0;
+      color: var(--navy);
+    }
+    .badge.saffron { background: var(--saffron-lt); color: var(--saffron-tx); }
+    .badge.emerald { background: var(--emerald-lt); color: var(--emerald); }
+    .badge.red { background: var(--red-lt); color: var(--red); }
+
+    .card h3 { margin: 0; font-size: 1rem; color: var(--navy); font-weight: 800; }
+    .card ul { margin: 0; padding-left: 17px; display: flex; flex-direction: column; gap: 5px; }
+    .card li, .card p { margin: 0; font-size: 0.82rem; color: var(--muted); line-height: 1.42; }
+
+    .banner {
+      background: var(--navy);
+      color: #fff;
+      border-radius: 10px;
+      padding: 12px 18px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      text-align: center;
+    }
+    .banner.saffron { background: var(--saffron-lt); color: var(--navy); border: 1.5px solid var(--saffron); }
+    .banner.emerald { background: var(--emerald-lt); color: var(--emerald); border: 1.5px solid var(--emerald); }
+
+    .mini-stack { display: flex; flex-direction: column; gap: 10px; }
+    .mini-row {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--saffron);
+      border-radius: 10px;
+      padding: 10px 14px;
+    }
+    .mini-row.em { border-left-color: var(--emerald); }
+    .mini-row strong { display: block; color: var(--navy); font-size: 0.9rem; }
+    .mini-row span { font-size: 0.78rem; color: var(--muted); }
+
+    .dots {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      padding: 0 20px 16px;
+    }
+    .dot-btn {
+      border: none;
+      background: rgba(255,255,255,0.22);
+      color: #fff;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .dot-btn.active { background: var(--saffron); }
+
+    /* Print / Save as PDF support */
+    @media print {
+      @page { size: landscape; margin: 0; }
+      body { background: #fff; }
+      .deck-toolbar, .dots { display: none !important; }
+      .stage { padding: 0; display: block; }
+      .slide {
+        display: flex !important;
+        max-width: none;
+        width: 100vw;
+        height: 100vh;
+        border-radius: 0;
+        box-shadow: none;
+        page-break-after: always;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="deck-toolbar">
+    <div class="toolbar-left">
+      <span>Nagarik Setu — 10-Slide Project Presentation</span>
+    </div>
+    <div class="toolbar-actions">
+      <button type="button" class="ctrl-btn" id="prevBtn">← Previous</button>
+      <span id="slideCounter" style="font-size:0.86rem; font-weight:700;">Slide 1 / 10</span>
+      <button type="button" class="ctrl-btn" id="nextBtn">Next →</button>
+      <button type="button" class="ctrl-btn primary" id="fullscreenBtn">⛶ Fullscreen</button>
+      <button type="button" class="ctrl-btn" onclick="window.print()">🖨 Print / Save PDF</button>
+    </div>
+  </div>
+
+  <div class="stage">
+    <!-- SLIDE 1: TITLE SLIDE -->
+    <section class="slide slide-hero active">
+      <div class="hero-left">
+        <span class="hero-pill">NIRMAL LAB • TECHNOLOGY-ENABLED CITIZEN AWARENESS</span>
+        <h1>NAGARIK SETU</h1>
+        <div class="hero-devanagari">नागरिक सेतु • Citizen Empowerment Website</div>
+        <div class="hero-sub">From Digital Awareness to Citizen Empowerment</div>
+        <div class="hero-desc">
+          A multilingual citizen-awareness web platform bringing Citizen Rights, Government Schemes, Cyber Safety, Public Services, and Civic Complaint Reporting into one accessible portal.
+        </div>
+        <div class="hero-url">Live Website: https://atharvshirke0902-cmyk.github.io/nagarik-setu/</div>
+      </div>
+      <div class="hero-right">
+        <div class="hero-right-head">6 CORE CAPABILITIES</div>
+        <div class="pillar-row"><span class="pillar-num">01</span> Citizen Rights &amp; Duties</div>
+        <div class="pillar-row"><span class="pillar-num em">02</span> Government Schemes</div>
+        <div class="pillar-row"><span class="pillar-num">03</span> Cyber Safety &amp; Quiz</div>
+        <div class="pillar-row"><span class="pillar-num em">04</span> Public Services &amp; Helplines</div>
+        <div class="pillar-row"><span class="pillar-num">05</span> Civic Complaint Reporting</div>
+        <div class="pillar-row"><span class="pillar-num em">06</span> Multilingual (EN / HI / MR)</div>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: INTRODUCTION -->
+    <section class="slide">
+      <div class="slide-top-stripe"></div>
+      <div class="slide-header">
+        <div>
+          <div class="slide-eyebrow">Slide 2 • Introduction</div>
+          <h2>Introduction to Nagarik Setu</h2>
+        </div>
+        <div class="slide-num-pill">2 / 10</div>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2" style="grid-template-columns: 1.45fr 1fr;">
+          <div class="card">
+            <span class="badge">WHAT IS NAGARIK SETU?</span>
+            <h3>A Digital Bridge for Empowered Citizens</h3>
+            <ul>
+              <li><strong>Nagarik Setu</strong> ("Citizen's Bridge") is a citizen-awareness website designed to help everyday people access reliable civic and government information easily.</li>
+              <li>Simplifies complex legal rights, welfare schemes, cyber-safety rules, and public service portals into plain, easy-to-understand language.</li>
+              <li>Removes technical and language barriers so citizens can make informed decisions and participate actively in society.</li>
+              <li>Fast, mobile-responsive interface with instant support for <strong>English, Hindi (हिन्दी), and Marathi (मराठी)</strong>.</li>
+            </ul>
+          </div>
+          <div class="mini-stack">
+            <div class="mini-row"><strong>1. Citizen Rights &amp; Duties</strong><span>Articles 14–32, Article 51A &amp; civic roles</span></div>
+            <div class="mini-row em"><strong>2. Government Schemes</strong><span>Eligibility, documents &amp; .gov.in portals</span></div>
+            <div class="mini-row"><strong>3. Cyber Safety Awareness</strong><span>OTP scams, phishing, 1930 &amp; interactive quiz</span></div>
+            <div class="mini-row em"><strong>4. Public Services &amp; Reporting</strong><span>DigiLocker, RTI, helplines &amp; issue tracker</span></div>
+          </div>
+        </div>
+        <div class="banner">PROJECT VISION: From Digital Awareness to Citizen Empowerment — transforming technology into everyday civic confidence.</div>
+      </div>
+      <div class="slide-footer"><span>Nagarik Setu — From Digital Awareness to Citizen Empowerment</span><strong>Nirmal Lab Project</strong></div>
+    </section>
+
+    <!-- SLIDE 3: PROJECT THEME -->
+    <section class="slide">
+      <div class="slide-top-stripe"></div>
+      <div class="slide-header">
+        <div>
+          <div class="slide-eyebrow">Slide 3 • Project Theme</div>
+          <h2>Project Theme: Technology-Enabled Citizen Awareness &amp; Empowerment</h2>
+        </div>
+        <div class="slide-num-pill">3 / 10</div>
+      </div>
+      <div class="slide-body">
+        <div class="banner saffron">CORE THEME: Technology-Enabled Citizen Awareness and Empowerment — Bridging Information, Safety &amp; Civic Action</div>
+        <div class="grid-3">
+          <div class="card">
+            <span class="badge">PILLAR 1 • INCLUSIVITY</span>
+            <h3>Digital Access for Everyone</h3>
+            <ul>
+              <li>Breaks language barriers with full English, Hindi, and Marathi support.</li>
+              <li>Includes A- / A / A+ font scaling for senior citizens and low-vision users.</li>
+              <li>Lightweight responsive interface runs smoothly on low-cost smartphones.</li>
+            </ul>
+          </div>
+          <div class="card saffron">
+            <span class="badge saffron">PILLAR 2 • AWARENESS</span>
+            <h3>Right Information, Zero Jargon</h3>
+            <ul>
+              <li>Explains constitutional rights &amp; duties using real-life everyday examples.</li>
+              <li>Organizes welfare schemes with clear eligibility and required documents.</li>
+              <li>Protects citizens from middlemen by linking only to official .gov.in sites.</li>
+            </ul>
+          </div>
+          <div class="card emerald">
+            <span class="badge emerald">PILLAR 3 • EMPOWERMENT</span>
+            <h3>Safe &amp; Active Participation</h3>
+            <ul>
+              <li>Equips users to detect OTP scams, phishing links, and digital arrest frauds.</li>
+              <li>Encourages citizens to report local potholes, garbage, and broken lights.</li>
+              <li>Provides instant emergency helpline access (112, 1930, 1091, 1098, 108).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer"><span>Nagarik Setu — From Digital Awareness to Citizen Empowerment</span><strong>Nirmal Lab Project</strong></div>
+    </section>
+
+    <!-- SLIDE 4: PROBLEM STATEMENT -->
+    <section class="slide">
+      <div class="slide-top-stripe"></div>
+      <div class="slide-header">
+        <div>
+          <div class="slide-eyebrow">Slide 4 • Problem Statement</div>
+          <h2>Challenges Faced by Citizens Today</h2>
+        </div>
+        <div class="slide-num-pill">4 / 10</div>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2x2">
+          <div class="card red">
+            <span class="badge red">PROBLEM 1</span>
+            <h3>Fragmented &amp; Complex Information</h3>
+            <ul>
+              <li>Details on rights, welfare schemes, and public portals are scattered across dozens of government sites.</li>
+              <li>Heavy legal &amp; bureaucratic language makes it hard to check eligibility and required documents.</li>
+            </ul>
+          </div>
+          <div class="card red">
+            <span class="badge red">PROBLEM 2</span>
+            <h3>Rising Cyber Fraud &amp; Digital Fear</h3>
+            <ul>
+              <li>First-time internet users are frequent targets of OTP scams, fake KYC SMS, malicious .apk files, and "Digital Arrest" calls.</li>
+              <li>Many citizens do not know the 1930 Cyber Helpline or how to verify genuine .gov.in portals.</li>
+            </ul>
+          </div>
+          <div class="card saffron">
+            <span class="badge saffron">PROBLEM 3</span>
+            <h3>Language &amp; Accessibility Barriers</h3>
+            <ul>
+              <li>Most technical guides and portals are primarily in English, creating a gap for Hindi and Marathi speakers.</li>
+              <li>Small text and cluttered layouts discourage elderly and non-technical users from using e-governance.</li>
+            </ul>
+          </div>
+          <div class="card saffron">
+            <span class="badge saffron">PROBLEM 4</span>
+            <h3>Lack of Simple Civic Feedback</h3>
+            <ul>
+              <li>Citizens often ignore neighborhood problems like potholes, garbage piles, and broken streetlights because reporting feels unclear.</li>
+              <li>No easy community-friendly interface to log and track local civic complaints.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer"><span>Nagarik Setu — From Digital Awareness to Citizen Empowerment</span><strong>Nirmal Lab Project</strong></div>
+    </section>
+
+    <!-- SLIDE 5: OBJECTIVES -->
+    <section class="slide">
+      <div class="slide-top-stripe"></div>
+      <div class="slide-header">
+        <div>
+          <div class="slide-eyebrow">Slide 5 • Objectives</div>
+          <h2>Key Objectives of Nagarik Setu</h2>
+        </div>
+        <div class="slide-num-pill">5 / 10</div>
+      </div>
+      <div class="slide-body">
+        <div class="grid-3x2">
+          <div class="card saffron">
+            <span class="badge saffron">OBJECTIVE 01</span>
+            <h3>Spread Constitutional Awareness</h3>
+            <p>Educate citizens on Fundamental Rights (Articles 14–32), Fundamental Duties (Art. 51A), and daily civic responsibilities.</p>
+          </div>
+          <div class="card emerald">
+            <span class="badge emerald">OBJECTIVE 02</span>
+            <h3>Simplify Government Schemes</h3>
+            <p>Provide searchable scheme guides with eligibility rules, document checklists, and verified .gov.in links.</p>
+          </div>
+          <div class="card">
+            <span class="badge">OBJECTIVE 03</span>
+            <h3>Strengthen Cyber Safety</h3>
+            <p>Train users to spot OTP/UPI fraud, phishing, and fake calls via Do/Don't rules and an interactive quiz.</p>
+          </div>
+          <div class="card emerald">
+            <span class="badge emerald">OBJECTIVE 04</span>
+            <h3>Centralize Public Services</h3>
+            <p>Give one-click access to DigiLocker, RTI Online, UMANG, Voters' Portal, CPGRAMS, and national helplines.</p>
+          </div>
+          <div class="card">
+            <span class="badge">OBJECTIVE 05</span>
+            <h3>Enable Civic Participation</h3>
+            <p>Provide an easy Civic Complaint Reporting form with photo upload and instant tracking IDs.</p>
+          </div>
+          <div class="card saffron">
+            <span class="badge saffron">OBJECTIVE 06</span>
+            <h3>Ensure Multilingual Inclusion</h3>
+            <p>Deliver the entire experience in English, Hindi (हिन्दी), and Marathi (मराठी) with adjustable text sizes.</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer"><span>Nagarik Setu — From Digital Awareness to Citizen Empowerment</span><strong>Nirmal Lab Project</strong></div>
+    </section>
+
+    <!-- SLIDE 6: PROPOSED SOLUTION -->
+    <section class="slide">
+      <div class="slide-top-stripe"></div>
+      <div class="slide-header">
+        <div>
+          <div class="slide-eyebrow">Slide 6 • Proposed Solution</div>
+          <h2>Proposed Solution: 6 Integrated Modules in One Portal</h2>
+        </div>
+        <div class="slide-num-pill">6 / 10</div>
+      </div>
+      <div class="slide-body">
+        <div class="grid-3x2">
+          <div class="card saffron">
+            <span class="badge saffron">MODULE 1</span>
+            <h3>Citizen Rights &amp; Duties</h3>
+            <ul><li>3 Interactive Tabs: Rights, Duties, Civic Roles</li><li>"What it means" &amp; "Real-life example" boxes</li></ul>
+          </div>
+          <div class="card emerald">
+            <span class="badge emerald">MODULE 2</span>
+            <h3>Government Schemes</h3>
+            <ul><li>Live search + 6 category filter pills</li><li>Detail modal with documents &amp; .gov.in link</li></ul>
+          </div>
+          <div class="card">
+            <span class="badge">MODULE 3</span>
+            <h3>Cyber Safety &amp; Quiz</h3>
+            <ul><li>1930 alert banner + 4 threat guides</li><li>4-scenario "Spot the Scam" quiz with score</li></ul>
+          </div>
+          <div class="card emerald">
+            <span class="badge emerald">MODULE 4</span>
+            <h3>Public Services &amp; Helplines</h3>
+            <ul><li>6 e-Gov portals (DigiLocker, RTI, UMANG)</li><li>6 Emergency Helplines (112, 1930, 1091, 1098)</li></ul>
+          </div>
+          <div class="card">
+            <span class="badge">MODULE 5</span>
+            <h3>Civic Complaint Form</h3>
+            <ul><li>6 issue categories + Ward &amp; Urgency</li><li>Photo preview + Tracking ID (NS-2026-XXXX)</li></ul>
+          </div>
+          <div class="card saffron">
+            <span class="badge saffron">MODULE 6</span>
+            <h3>Multilingual &amp; Accessibility</h3>
+            <ul><li>Instant EN / हिन्दी / मराठी switching</li><li>Top-bar A- / A / A+ text size scaling</li></ul>
+          </div>
+        </div>
+        <div class="banner">SOLUTION ADVANTAGE: Single responsive website requiring zero app installation — works instantly on mobile and desktop browsers.</div>
+      </div>
+      <div class="slide-footer"><span>Nagarik Setu — From Digital Awareness to Citizen Empowerment</span><strong>Nirmal Lab Project</strong></div>
+    </section>
+
+    <!-- SLIDE 7: METHODOLOGY / WORKING -->
+    <section class="slide">
+      <div class="slide-top-stripe"></div>
+      <div class="slide-header">
+        <div>
+          <div class="slide-eyebrow">Slide 7 • Methodology / Working</div>
+          <h2>System Workflow &amp; How Nagarik Setu Works</h2>
+        </div>
+        <div class="slide-num-pill">7 / 10</div>
+      </div>
+      <div class="slide-body">
+        <div class="grid-5" style="flex:1;">
+          <div class="card"><span class="badge">STEP 1</span><h3>Language &amp; Font Setup</h3><p>User selects English, Hindi, or Marathi and adjusts A-/A/A+. Choice is stored in localStorage.</p></div>
+          <div class="card saffron"><span class="badge saffron">STEP 2</span><h3>Dynamic Translation</h3><p>i18n.js replaces 106+ static UI keys and triggers app.js to re-render all active datasets.</p></div>
+          <div class="card emerald"><span class="badge emerald">STEP 3</span><h3>Browse, Search &amp; Quiz</h3><p>User explores Rights tabs, filters Schemes, opens detail modals, or tests awareness in the Cyber Quiz.</p></div>
+          <div class="card saffron"><span class="badge saffron">STEP 4</span><h3>Report &amp; Track Issue</h3><p>User submits civic form + optional photo; app.js generates NS-2026-XXXX ID and saves locally.</p></div>
+          <div class="card emerald"><span class="badge emerald">STEP 5</span><h3>Safe Official Action</h3><p>User opens verified .gov.in / .nic.in portals in a new tab or dials helplines (112 / 1930).</p></div>
+        </div>
+        <div class="card">
+          <span class="badge">CLIENT-SIDE DATA FLOW</span>
+          <h3>Fast, Private &amp; Reliable Execution in the Browser</h3>
+          <ul>
+            <li>Static files (HTML, CSS, JS) load once — searching, filtering, language switching, and quiz scoring run instantaneously with zero server delay.</li>
+            <li>Civic complaint reports and accessibility preferences persist locally via browser localStorage, with XSS-safe HTML escaping on all inputs.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="slide-footer"><span>Nagarik Setu — From Digital Awareness to Citizen Empowerment</span><strong>Nirmal Lab Project</strong></div>
+    </section>
+
+    <!-- SLIDE 8: IMPLEMENTATION -->
+    <section class="slide">
+      <div class="slide-top-stripe"></div>
+      <div class="slide-header">
+        <div>
+          <div class="slide-eyebrow">Slide 8 • Implementation</div>
+          <h2>Technical Implementation &amp; Project File Structure</h2>
+        </div>
+        <div class="slide-num-pill">8 / 10</div>
+      </div>
+      <div class="slide-body">
+        <div class="grid-4">
+          <div class="card">
+            <span class="badge">STRUCTURE</span>
+            <h3>index.html (441 lines)</h3>
+            <ul>
+              <li>Semantic HTML5 &amp; ARIA roles</li>
+              <li>Top helpline bar + sticky nav</li>
+              <li>Custom inline SVG bridge logo</li>
+              <li>Accessible Scheme Detail modal</li>
+            </ul>
+          </div>
+          <div class="card saffron">
+            <span class="badge saffron">STYLING</span>
+            <h3>styles.css</h3>
+            <ul>
+              <li>Civic Navy, Saffron &amp; Emerald palette</li>
+              <li>Plus Jakarta Sans + Noto Sans Devanagari</li>
+              <li>CSS variable --font-scale</li>
+              <li>Mobile-first responsive layout</li>
+            </ul>
+          </div>
+          <div class="card emerald">
+            <span class="badge emerald">DATA &amp; I18N</span>
+            <h3>i18n.js + data.js</h3>
+            <ul>
+              <li>106+ UI keys in EN, HI &amp; MR</li>
+              <li>6 Rights, 4 Duties, 3 Civic Roles</li>
+              <li>8 Gov Schemes in 6 categories</li>
+              <li>4 Cyber Guides, 4 Quiz Qs, 6 Portals</li>
+            </ul>
+          </div>
+          <div class="card">
+            <span class="badge">LOGIC &amp; HOST</span>
+            <h3>app.js + GitHub Pages</h3>
+            <ul>
+              <li>Dynamic DOM &amp; live search</li>
+              <li>FileReader photo preview</li>
+              <li>Unique NS-2026-XXXX ticket IDs</li>
+              <li>Live 24/7 on GitHub Pages</li>
+            </ul>
+          </div>
+        </div>
+        <div class="banner emerald">QUALITY VERIFICATION: Verified all 106 HTML translation keys &amp; dynamic app.js keys across English, Hindi, and Marathi with zero missing translations.</div>
+      </div>
+      <div class="slide-footer"><span>Nagarik Setu — From Digital Awareness to Citizen Empowerment</span><strong>Nirmal Lab Project</strong></div>
+    </section>
+
+    <!-- SLIDE 9: REAL-TIME APPLICATIONS / EXAMPLES -->
+    <section class="slide">
+      <div class="slide-top-stripe"></div>
+      <div class="slide-header">
+        <div>
+          <div class="slide-eyebrow">Slide 9 • Real-Time Applications</div>
+          <h2>Real-Time Applications &amp; Citizen Use-Case Examples</h2>
+        </div>
+        <div class="slide-num-pill">9 / 10</div>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2x2">
+          <div class="card emerald">
+            <span class="badge emerald">EXAMPLE 1 • RURAL / FARMER CITIZEN</span>
+            <h3>Discovering Schemes in Local Language</h3>
+            <ul>
+              <li><strong>Scenario:</strong> A farmer wants to check PM-KISAN or Ayushman Bharat benefits in Marathi or Hindi.</li>
+              <li><strong>Action:</strong> Switches to मराठी, checks Aadhaar/7-12 document checklist, and opens pmkisan.gov.in directly.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <span class="badge">EXAMPLE 2 • STUDENT / YOUTH</span>
+            <h3>Finding Scholarships &amp; Career Skills</h3>
+            <ul>
+              <li><strong>Scenario:</strong> A student needs fee support and vocational training without paying middlemen.</li>
+              <li><strong>Action:</strong> Filters "Education &amp; Youth" schemes to view National Scholarship Portal (NSP) &amp; Skill India Digital requirements.</li>
+            </ul>
+          </div>
+          <div class="card saffron">
+            <span class="badge saffron">EXAMPLE 3 • SENIOR CITIZEN</span>
+            <h3>Preventing OTP &amp; Fake KYC Scams</h3>
+            <ul>
+              <li><strong>Scenario:</strong> An elderly user receives a fake "Update Bank KYC via bit.ly" SMS or WhatsApp ".apk" file.</li>
+              <li><strong>Action:</strong> Learns scam warning signs from the "Spot the Scam" quiz and knows to dial Helpline 1930 immediately.</li>
+            </ul>
+          </div>
+          <div class="card emerald">
+            <span class="badge emerald">EXAMPLE 4 • URBAN RESIDENT</span>
+            <h3>Reporting Local Civic Problems</h3>
+            <ul>
+              <li><strong>Scenario:</strong> A resident spots a dangerous water-filled pothole or broken streetlight in Ward 7.</li>
+              <li><strong>Action:</strong> Submits category, landmark, urgency &amp; photo preview to generate tracking ID NS-2026-XXXX.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer"><span>Nagarik Setu — From Digital Awareness to Citizen Empowerment</span><strong>Nirmal Lab Project</strong></div>
+    </section>
+
+    <!-- SLIDE 10: CONCLUSION AND FUTURE SCOPE -->
+    <section class="slide">
+      <div class="slide-top-stripe"></div>
+      <div class="slide-header">
+        <div>
+          <div class="slide-eyebrow">Slide 10 • Conclusion &amp; Future Scope</div>
+          <h2>Conclusion, Expected Outcomes &amp; Future Scope</h2>
+        </div>
+        <div class="slide-num-pill">10 / 10</div>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2" style="flex:1;">
+          <div class="card emerald">
+            <span class="badge emerald">CONCLUSION &amp; EXPECTED OUTCOMES</span>
+            <h3>Empowering Citizens Through Technology</h3>
+            <ul>
+              <li><strong>Improved Public Awareness:</strong> Makes constitutional rights, duties, and cyber safety simple and jargon-free for every household.</li>
+              <li><strong>Simplified Access:</strong> Centralizes verified government schemes, document checklists, public portals, and emergency helplines.</li>
+              <li><strong>Informed &amp; Safe Decisions:</strong> Multilingual support (EN/HI/MR) empowers citizens to use digital services confidently.</li>
+            </ul>
+          </div>
+          <div class="card saffron">
+            <span class="badge saffron">FUTURE SCOPE</span>
+            <h3>Scaling Nagarik Setu Further</h3>
+            <ul>
+              <li><strong>Backend Integration:</strong> Connect the Civic Complaint form directly to Municipal Corporation &amp; state grievance APIs.</li>
+              <li><strong>Live Notifications &amp; GPS:</strong> Add automated SMS/WhatsApp ticket status alerts and interactive map location pinning.</li>
+              <li><strong>AI Voice &amp; Regional Expansion:</strong> Add voice-assisted navigation and support for additional Indian regional languages.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="banner" style="padding:18px;">
+          <div style="font-size:1.35rem; color:var(--gold); margin-bottom:4px;">THANK YOU!</div>
+          <div>Nagarik Setu — From Digital Awareness to Citizen Empowerment</div>
+          <div style="font-size:0.84rem; color:#cbd5e1; margin-top:4px;">Live Website: https://atharvshirke0902-cmyk.github.io/nagarik-setu/</div>
+        </div>
+      </div>
+      <div class="slide-footer"><span>Nagarik Setu — From Digital Awareness to Citizen Empowerment</span><strong>Nirmal Lab Project</strong></div>
+    </section>
+  </div>
+
+  <div class="dots" id="slideDots"></div>
+
+  <script>
+    (function () {
+      const slides = Array.from(document.querySelectorAll(".slide"));
+      const prevBtn = document.getElementById("prevBtn");
+      const nextBtn = document.getElementById("nextBtn");
+      const counter = document.getElementById("slideCounter");
+      const dotsWrap = document.getElementById("slideDots");
+      const fullscreenBtn = document.getElementById("fullscreenBtn");
+      let idx = 0;
+
+      dotsWrap.innerHTML = slides
+        .map((_, i) => `<button type="button" class="dot-btn${i === 0 ? " active" : ""}" data-slide="${i}">${i + 1}</button>`)
+        .join("");
+
+      function showSlide(n) {
+        idx = Math.max(0, Math.min(slides.length - 1, n));
+        slides.forEach((s, i) => s.classList.toggle("active", i === idx));
+        dotsWrap.querySelectorAll(".dot-btn").forEach((d, i) => d.classList.toggle("active", i === idx));
+        counter.textContent = `Slide ${idx + 1} / ${slides.length}`;
+        prevBtn.disabled = idx === 0;
+        nextBtn.disabled = idx === slides.length - 1;
+      }
+
+      prevBtn.addEventListener("click", () => showSlide(idx - 1));
+      nextBtn.addEventListener("click", () => showSlide(idx + 1));
+      dotsWrap.addEventListener("click", (e) => {
+        const b = e.target.closest("[data-slide]");
+        if (b) showSlide(Number(b.getAttribute("data-slide")));
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowRight" || e.key === "PageDown") showSlide(idx + 1);
+        if (e.key === "ArrowLeft" || e.key === "PageUp") showSlide(idx - 1);
+        if (e.key.toLowerCase() === "f") {
+          if (!document.fullscreenElement) document.documentElement.requestFullscreen();
+          else document.exitFullscreen();
+        }
+      });
+
+      fullscreenBtn.addEventListener("click", () => {
+        if (!document.fullscreenElement) document.documentElement.requestFullscreen();
+        else document.exitFullscreen();
+      });
+
+      showSlide(0);
+    })();
+  </script>
+</body>
+</html>
